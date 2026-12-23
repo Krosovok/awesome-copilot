@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-23
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -169,6 +169,8 @@ A well-organized Copilot configuration directory looks like this:
     ├── typescript-conventions.instructions.md
     └── api-design.instructions.md
 ```
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Monorepo Support
 
@@ -779,6 +781,14 @@ The `/permissions` command opens an interactive picker for switching between app
 
 Use `/permissions` as a quick mode switcher when you want to change how the agent handles tool approvals without remembering individual command names.
 
+**Saved folder access**: `/add-dir <dir>` grants access to a directory outside the one you launched from. Add `--save` (or choose to save from an eligible permission prompt) to keep that access for future sessions in the same repository. Use `/list-dirs` to review saved folders and `/remove-dir` to revoke access.
+
+```
+/add-dir ../shared-library --save
+/list-dirs
+/remove-dir ../shared-library
+```
+
 The `--effort` flag (shorthand for `--reasoning-effort`) controls how much computational reasoning the model applies to a request:
 
 ```bash
@@ -948,6 +958,12 @@ Set `showTimelineTimestamps` in `/settings` to show start times, end times, and 
 ### Sandbox Session Control
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
+
+When MCP sandboxing is enabled, the built-in Computer Use tool is disabled by default. Setting `sandbox.computerUseBypass` (also available in the `/sandbox` dialog and managed settings) opts in to running Computer Use **outside the sandbox**, so enable it only if you accept that trade-off.
+
+### Invalid Settings
+
+Copilot CLI reports an actionable error for a malformed `settings.json` and warns about invalid settings. Non-interactive runs exit with an error on malformed JSON, so validate settings files that your CI jobs depend on.
 
 ### Environment Variables for Spawned Processes
 

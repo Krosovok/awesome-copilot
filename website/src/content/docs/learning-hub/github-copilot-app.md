@@ -3,7 +3,7 @@ title: 'Getting Started with the GitHub Copilot app'
 description: 'Learn about the GitHub Copilot app, a desktop experience built for agent-native development. Understand its key features and who it''s for.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-12
+lastUpdated: 2026-12-23
 estimatedReadingTime: '8 minutes'
 tags:
   - copilot-app
@@ -83,6 +83,18 @@ Closing the app's main window keeps it running in the background instead of quit
 - This makes it easy to see exactly what an agent is doing and step in when needed
 
 For a hands-on guide to building canvases with `/create-canvas`, see [Working with Canvas Extensions](../working-with-canvas-extensions/).
+
+### Browser Use, Computer Use, and MCP Apps
+
+- **Browser Use** (macOS and Windows) lets sessions control your signed-in Chrome or Edge. Its switch is in Computer Use settings.
+- **Computer Use** lets sessions operate desktop apps, including on supported Linux desktops (x64 and arm64). On Linux, it turns on the desktop's accessibility setting and leaves it on, and when run as root it starts Chromium browsers without their sandbox.
+- **MCP Apps** are enabled by default, so connected MCP servers can show interactive interfaces in conversations and the side panel.
+
+Browser Use acts with your signed-in browser accounts, so turn it on only for work where you're comfortable with an agent having that access.
+
+### Rate Limit Recovery
+
+A session that hits a temporary rate limit shows a countdown and resumes automatically when the limit resets. You can also retry immediately or cancel.
 
 ### Customize
 
