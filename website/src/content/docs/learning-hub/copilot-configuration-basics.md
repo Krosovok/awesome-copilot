@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-24
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -169,6 +169,8 @@ A well-organized Copilot configuration directory looks like this:
     ├── typescript-conventions.instructions.md
     └── api-design.instructions.md
 ```
+
+In trusted workspaces, the CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json` (v1.0.129+).
 
 ### Monorepo Support
 
@@ -947,6 +949,8 @@ Set `showTimelineTimestamps` in `/settings` to show start times, end times, and 
 
 ### Sandbox Session Control
 
+When MCP sandboxing is enabled, the built-in Computer Use tool is disabled by default. To run it unsandboxed, opt in with `sandbox.computerUseBypass` (also available in the `/sandbox` dialog and managed settings).
+
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
 ### Environment Variables for Spawned Processes
@@ -995,6 +999,7 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
+- **Invalid settings are no longer silently ignored.** The CLI shows an error for a malformed `settings.json` and warns about invalid settings. Non-interactive runs exit with an error on malformed JSON, so check the settings files used by your scripts and CI.
 - **Model availability changes over time.** The model picker periodically retires older models; if a model you previously pinned in a custom agent or config disappears from `/model`, switch to a current model or a [family alias](#model-picker) instead.
 
 ## Common Questions
